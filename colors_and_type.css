@@ -1,0 +1,266 @@
+/**
+ * Tiny Track — Design System Tokens
+ * Source: TinyTrack/Shared/Sources/DesignSystem/
+ *
+ * Usage: import this file, then use var(--tt-*) tokens in your CSS.
+ * Light theme is the default. Dark theme values are in [data-theme="dark"] / @media (prefers-color-scheme: dark).
+ */
+
+/* ─────────────────────────────────────────────────────────
+   BASE COLOR TOKENS (Light Theme — default)
+───────────────────────────────────────────────────────── */
+:root {
+  /* Backgrounds */
+  --tt-bg-primary:          #FFF5ED;
+  --tt-bg-secondary:        #F2E8DE;
+  --tt-surface-card:        #FFFBF7;
+
+  /* Text */
+  --tt-text-primary:        #2B2B2B;
+  --tt-text-secondary:      #6B625B;
+
+  /* Accent */
+  --tt-accent-primary:      #E8836E;   /* coral — primary CTA */
+  --tt-accent-secondary:    #A8C5A0;   /* sage green */
+
+  /* Border */
+  --tt-border-subtle:       #E5D8CC;
+
+  /* State */
+  --tt-state-success:       #6BBF7A;
+  --tt-state-warning:       #F2B26A;
+  --tt-state-error:         #E5776F;
+
+  /* Gradients */
+  --tt-warm-gradient-start: #FFD9BF;   /* peach */
+  --tt-warm-gradient-end:   #D1C2E6;   /* lavender */
+  --tt-night-gradient-start:#261F40;
+  --tt-night-gradient-end:  #402E59;
+
+  /* Launch / splash */
+  --tt-launch-bg:           #FFF8F2;
+  --tt-launch-title:        #2B2B2B;
+  --tt-button-title:        #2D1208;   /* deep brown — on accent buttons */
+
+  /* Category colors (same across light/dark) */
+  --tt-category-feeding:    #E8826E;
+  --tt-category-sleep:      #8C87D1;
+  --tt-category-diaper:     #A8C4A1;
+  --tt-category-growth:     #F2BA73;
+  --tt-category-health:     #8CBFD9;
+  --tt-category-medication: #C799C7;
+
+  /* Composite / semantic */
+  --tt-warm-gradient: linear-gradient(135deg, var(--tt-warm-gradient-start), var(--tt-warm-gradient-end));
+}
+
+/* ─────────────────────────────────────────────────────────
+   DARK THEME OVERRIDES
+───────────────────────────────────────────────────────── */
+[data-theme="dark"],
+@media (prefers-color-scheme: dark) {
+  :root {
+    --tt-bg-primary:          #1C1A17;
+    --tt-bg-secondary:        #25221F;
+    --tt-surface-card:        #2D2A28;
+
+    --tt-text-primary:        #F0EBE6;
+    --tt-text-secondary:      #B8B0A8;
+
+    --tt-accent-primary:      #DE7A66;
+    --tt-accent-secondary:    #6B8A66;
+
+    --tt-border-subtle:       #47423D;
+
+    --tt-state-success:       #5EAD70;
+    --tt-state-warning:       #D99C5C;
+    --tt-state-error:         #C7615C;
+
+    --tt-launch-bg:           #1C1B19;
+    --tt-launch-title:        #F0EBE6;
+  }
+}
+
+/* Explicit dark class (for design system UI) */
+.tt-dark {
+  --tt-bg-primary:          #1C1A17;
+  --tt-bg-secondary:        #25221F;
+  --tt-surface-card:        #2D2A28;
+  --tt-text-primary:        #F0EBE6;
+  --tt-text-secondary:      #B8B0A8;
+  --tt-accent-primary:      #DE7A66;
+  --tt-accent-secondary:    #6B8A66;
+  --tt-border-subtle:       #47423D;
+  --tt-state-success:       #5EAD70;
+  --tt-state-warning:       #D99C5C;
+  --tt-state-error:         #C7615C;
+}
+
+/* ─────────────────────────────────────────────────────────
+   TYPOGRAPHY TOKENS
+   Source: DesignTypography.swift
+   Font: SF Pro (system font) — no custom webfont
+   Rounded variant = SF Pro Rounded
+───────────────────────────────────────────────────────── */
+:root {
+  /* Font stacks */
+  --tt-font-default:  -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", Arial, sans-serif;
+  --tt-font-rounded:  -apple-system-ui-rounded, ui-rounded, "SF Pro Rounded", "Helvetica Neue", Arial, sans-serif;
+
+  /* Scale (size / weight / line-height) */
+  --tt-screen-title-size:         30px;
+  --tt-screen-title-weight:       600;
+  --tt-screen-title-font:         var(--tt-font-rounded);
+  --tt-screen-title-lh:           1.2;
+
+  --tt-section-title-size:        20px;
+  --tt-section-title-weight:      600;
+  --tt-section-title-font:        var(--tt-font-rounded);
+  --tt-section-title-lh:          1.25;
+
+  --tt-auth-title-size:           26px;
+  --tt-auth-title-weight:         700;
+  --tt-auth-title-font:           var(--tt-font-rounded);
+  --tt-auth-title-lh:             1.2;
+
+  --tt-form-field-size:           20px;
+  --tt-form-field-weight:         500;
+  --tt-form-field-font:           var(--tt-font-rounded);
+
+  --tt-body-size:                 17px;
+  --tt-body-weight:               400;
+  --tt-body-font:                 var(--tt-font-default);
+  --tt-body-lh:                   1.47;
+
+  --tt-body-strong-size:          17px;
+  --tt-body-strong-weight:        500;
+  --tt-body-strong-font:          var(--tt-font-default);
+
+  --tt-caption-size:              13px;
+  --tt-caption-weight:            400;
+  --tt-caption-font:              var(--tt-font-default);
+  --tt-caption-lh:                1.38;
+
+  --tt-caption-strong-size:       13px;
+  --tt-caption-strong-weight:     600;
+  --tt-caption-strong-font:       var(--tt-font-default);
+
+  --tt-hero-metric-size:          48px;
+  --tt-hero-metric-weight:        600;
+  --tt-hero-metric-font:          var(--tt-font-default);
+
+  --tt-mini-stat-value-size:      15px;
+  --tt-mini-stat-value-weight:    700;
+  --tt-mini-stat-value-font:      var(--tt-font-rounded);
+
+  --tt-mini-stat-caption-size:    9px;
+  --tt-mini-stat-caption-weight:  600;
+
+  --tt-badge-sm-size:             10px;
+  --tt-badge-sm-weight:           700;
+
+  --tt-badge-md-size:             12px;
+  --tt-badge-md-weight:           700;
+}
+
+/* ─────────────────────────────────────────────────────────
+   SPACING TOKENS
+   Source: DesignSpacing.swift
+───────────────────────────────────────────────────────── */
+:root {
+  --tt-space-xxs: 4px;
+  --tt-space-xs:  8px;
+  --tt-space-s:   12px;
+  --tt-space-m:   16px;
+  --tt-space-l:   24px;
+  --tt-space-xl:  32px;
+  --tt-space-xxl: 48px;
+}
+
+/* ─────────────────────────────────────────────────────────
+   RADII
+───────────────────────────────────────────────────────── */
+:root {
+  --tt-radius-card-hero:    20px;   /* GradientCard */
+  --tt-radius-card:         16px;   /* DesignCardSurface */
+  --tt-radius-button:       16px;   /* PrimaryButton */
+  --tt-radius-pill:         9999px; /* Capsule (SegmentedPill, badges) */
+  --tt-radius-icon:         28px;   /* App icon in-app usage */
+}
+
+/* ─────────────────────────────────────────────────────────
+   SHADOWS
+───────────────────────────────────────────────────────── */
+:root {
+  --tt-shadow-card:
+    0 4px 12px rgba(255, 217, 191, 0.10),
+    0 1px 3px  rgba(255, 217, 191, 0.12);
+  --tt-shadow-card-dark:
+    0 8px 14px rgba(28, 26, 23, 0.75),
+    0 1px 5px  rgba(107, 138, 102, 0.16);
+  --tt-shadow-pill-selected:
+    0 2px 4px rgba(0, 0, 0, 0.06);
+  --tt-glow-hero:
+    0 0 24px 4px rgba(255, 217, 191, 0.25);
+}
+
+/* ─────────────────────────────────────────────────────────
+   SEMANTIC COMPONENT HELPERS
+───────────────────────────────────────────────────────── */
+
+/* Card surface */
+.tt-card {
+  background: var(--tt-surface-card);
+  border-radius: var(--tt-radius-card-hero);
+  border: 1px solid color-mix(in srgb, var(--tt-warm-gradient-start) 40%, transparent);
+  box-shadow: var(--tt-shadow-card);
+  padding: var(--tt-space-m);
+}
+
+/* Primary button */
+.tt-btn-primary {
+  background: var(--tt-accent-primary);
+  color: var(--tt-button-title);
+  font-family: var(--tt-body-strong-font);
+  font-size: var(--tt-body-strong-size);
+  font-weight: var(--tt-body-strong-weight);
+  border-radius: var(--tt-radius-button);
+  min-height: 52px;
+  padding: 0 var(--tt-space-m);
+  border: none;
+  cursor: pointer;
+  transition: transform 0.15s, opacity 0.15s;
+}
+.tt-btn-primary:active {
+  transform: scale(0.96);
+  opacity: 0.9;
+}
+
+/* Screen title */
+.tt-screen-title {
+  font-family: var(--tt-screen-title-font);
+  font-size: var(--tt-screen-title-size);
+  font-weight: var(--tt-screen-title-weight);
+  line-height: var(--tt-screen-title-lh);
+  color: var(--tt-text-primary);
+}
+
+/* Section title */
+.tt-section-title {
+  font-family: var(--tt-section-title-font);
+  font-size: var(--tt-section-title-size);
+  font-weight: var(--tt-section-title-weight);
+  line-height: var(--tt-section-title-lh);
+  color: var(--tt-text-primary);
+}
+
+/* Body */
+.tt-body        { font-family: var(--tt-body-font); font-size: var(--tt-body-size); font-weight: var(--tt-body-weight); color: var(--tt-text-primary); line-height: var(--tt-body-lh); }
+.tt-body-strong { font-family: var(--tt-body-strong-font); font-size: var(--tt-body-strong-size); font-weight: var(--tt-body-strong-weight); color: var(--tt-text-primary); }
+
+/* Caption */
+.tt-caption        { font-family: var(--tt-caption-font); font-size: var(--tt-caption-size); font-weight: var(--tt-caption-weight); color: var(--tt-text-secondary); line-height: var(--tt-caption-lh); }
+.tt-caption-strong { font-family: var(--tt-caption-strong-font); font-size: var(--tt-caption-strong-size); font-weight: var(--tt-caption-strong-weight); color: var(--tt-text-secondary); }
+
+/* Secondary body */
+.tt-body-secondary  { font-family: var(--tt-body-font); font-size: var(--tt-body-size); font-weight: var(--tt-body-weight); color: var(--tt-text-secondary); }
